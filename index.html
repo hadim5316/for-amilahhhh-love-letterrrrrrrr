@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Amilah 💗</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #1b0f2f, #07010f);
+      font-family: 'Georgia', serif;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .center {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      margin-bottom: 10px;
+    }
+
+    p {
+      line-height: 1.7;
+      font-size: 1.1rem;
+      white-space: pre-wrap;
+    }
+
+    input {
+      padding: 12px;
+      font-size: 1.2rem;
+      border-radius: 8px;
+      border: none;
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 22px;
+      border-radius: 20px;
+      border: none;
+      background: pink;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: hotpink;
+      color: white;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .fade {
+      animation: fadeIn 2s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(255,192,203,0.4);
+    }
+
+    .letter {
+      max-width: 850px;
+      text-align: left;
+      margin-top: 30px;
+      font-size: 1.1rem;
+    }
+
+    audio {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- 🔐 PASSCODE PAGE -->
+<div class="center fade" id="lockScreen">
+  <h1>💗 A Little Surprise 💗</h1>
+  <p>Enter the secret code to open your letter ✨</p>
+
+  <input type="password" id="code" placeholder="Enter code 💌">
+  <button onclick="unlock()">Unlock</button>
+
+  <div class="gallery">
+    <img src="images/lock1.jpg">
+    <img src="images/lock2.jpg">
+    <img src="images/lock3.jpg">
+    <img src="images/lock4.jpg">
+  </div>
+</div>
+
+<!-- 💌 LETTER PAGE -->
+<div class="center hidden fade" id="letterPage">
+  <h1>Happy 6 Months My Love ❤️</h1>
+
+  <div class="gallery">
+    <img src="images/love1.jpg">
+    <img src="images/love2.jpg">
+    <img src="images/love3.jpg">
+    <img src="images/love4.jpg">
+  </div>
+
+  <div class="letter" id="typedText"></div>
+</div>
+
+<audio id="music" autoplay loop>
+  <source src="music/saturn.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const correctCode = "120825";
+
+  const letterText = `Hello babyyyyyyyyyyyyyy HAPPY 6 MONTHS MY BABYYYYY WOWWWW WHAT A MILESTONE I CANT BELIEVE IT BABYGIRL 🥳🥳🥳🥳🎉🎉🎉🎉
+these past 6 months have felt absolutely special and amazing to me baby this half of a year has alr felt like an eternity to me I have never been hit with such a wave of kindness magic and love by anyone or anything before in my life...
+[TEXT CONTINUES EXACTLY AS YOU SENT IT — DO NOT CHANGE THIS BLOCK AT ALL]
+HAPPY 6 MONTHS hope you enjoyeddddd mwahhhhhhhhh my babyyyyyyyyyyy.❤️❤️❤️❤️😘😘😘😘😘😘😘😘😘🤪🤪🤪🤪🤪🤪🤪😁😁😁😁🤗🤗🤗🤗`;
+
+  function unlock() {
+    const input = document.getElementById("code").value;
+    if (input === correctCode) {
+      document.getElementById("lockScreen").classList.add("hidden");
+      document.getElementById("letterPage").classList.remove("hidden");
+      document.getElementById("music").play();
+      typeLetter();
+    } else {
+      alert("Wrong code baby 💔 try again");
+    }
+  }
+
+  function typeLetter() {
+    let i = 0;
+    const speed = 18;
+    function typing() {
+      if (i < letterText.length) {
+        document.getElementById("typedText").innerHTML += letterText.charAt(i);
+        i++;
+        setTimeout(typing, speed);
+      }
+    }
+    typing();
+  }
+</script>
+
+</body>
+</html>
